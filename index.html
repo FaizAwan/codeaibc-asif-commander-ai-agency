@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="COMMANDER AI — AI video ads, reels, chatbots, automation and premium websites for Commander City businesses.">
+<link rel="icon" href="data:,">
+<title>COMMANDER AI Agency — Commander City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;0,900;1,900&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d; --bg2:#0a0e1a; --ink:#f2f5ff; --muted:#9aa7c7;
+  --cyan:#22e6ee; --violet:#a855f7; --line:rgba(148,178,255,.18);
+  --card:rgba(16,22,40,.72); --radius:20px;
+  --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;padding-bottom:var(--bottom-pad)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--cyan);color:#02141a}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,44px);background:linear-gradient(180deg,rgba(5,7,13,.88),rgba(5,7,13,0));pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.14em;font-size:15px;min-height:44px}
+.brand .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#04060c;font-size:15px;letter-spacing:0;box-shadow:0 0 22px rgba(34,230,238,.45)}
+.brand small{display:block;font-size:9px;letter-spacing:.34em;color:var(--muted);font-weight:700}
+.topnav{display:flex;gap:6px;align-items:center}
+.topnav a{text-decoration:none;font-size:13px;font-weight:700;color:var(--muted);padding:12px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px}
+.topnav a:hover{color:var(--ink)}
+.topnav a.cta{background:var(--cyan);color:#02141a;padding:12px 20px;box-shadow:0 6px 24px rgba(34,230,238,.35)}
+@media(max-width:640px){.topnav a:not(.cta){display:none}}
+
+/* ---------- pinned dive hero ---------- */
+.dive{height:280vh;position:relative}
+.dive-sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 50% 110%,rgba(168,85,247,.28),transparent 60%),radial-gradient(70% 55% at 50% -10%,rgba(34,230,238,.16),transparent 60%),var(--bg)}
+.hero-type{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;z-index:1;pointer-events:none;padding:11svh 8px 0}
+.hero-type .kicker{font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.52em;font-size:clamp(10px,2.6vw,14px);color:var(--cyan);text-transform:uppercase;margin-bottom:1.2vh}
+.hero-type h1{margin:0;font-weight:900;line-height:.86;letter-spacing:-.01em;text-transform:uppercase}
+.hero-type .l1{display:block;font-size:clamp(44px,11vw,168px);color:transparent;-webkit-text-stroke:2px rgba(226,238,255,.9)}
+.hero-type .l2{display:block;font-size:clamp(120px,25vw,360px);line-height:.82;background:linear-gradient(92deg,var(--cyan) 10%,#7dd3fc 45%,var(--violet) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 34px rgba(34,230,238,.35))}
+.hero-type .sub{margin-top:1.4vh;font-size:clamp(12px,3.2vw,17px);font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#c9d6f2;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.robot-wrap{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;overflow:hidden}
+.robot{flex:none;height:min(84svh,900px);width:auto;max-width:none;object-fit:cover;object-position:center 18%;
+  -webkit-mask-image:radial-gradient(56% 72% at 50% 48%,#000 52%,transparent 96%);
+          mask-image:radial-gradient(56% 72% at 50% 48%,#000 52%,transparent 96%);
+  filter:drop-shadow(0 30px 60px rgba(0,0,0,.7));will-change:transform,opacity}
+@media(max-width:640px){
+  .hero-type{padding-top:10.5svh}
+  .hero-type .l1{font-size:12.6vw;-webkit-text-stroke-width:1.4px}
+  .hero-type .l2{font-size:46vw}
+  .robot{height:76svh;transform-origin:50% 30%}
+}
+.hero-copy{position:absolute;z-index:3;left:50%;bottom:calc(26px + var(--bottom-pad));transform:translateX(-50%);width:min(680px,92vw);text-align:center}
+.hero-copy p{margin:0 auto 16px;max-width:520px;color:#d7e1f8;font-size:clamp(15px,4vw,18px);line-height:1.55;font-weight:500;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+.hero-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 26px;border-radius:999px;border:1px solid var(--line);background:rgba(10,14,26,.72);backdrop-filter:blur(10px);text-decoration:none;font-weight:800;font-size:15px;transition:transform .18s ease,background .18s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(92deg,var(--cyan),#38bdf8);color:#02141a;border-color:transparent;box-shadow:0 10px 34px rgba(34,230,238,.4)}
+.scroll-hint{position:absolute;z-index:3;right:clamp(14px,4vw,40px);bottom:calc(30px + var(--bottom-pad));writing-mode:vertical-rl;font-family:"Archivo Narrow",sans-serif;letter-spacing:.4em;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.scroll-hint::after{content:"";width:1px;height:54px;background:linear-gradient(180deg,var(--cyan),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:bottom}}
+.dive-panel{position:absolute;z-index:4;inset:auto clamp(16px,5vw,64px) calc(9svh + var(--bottom-pad)) auto;width:min(430px,88vw);background:rgba(8,12,24,.78);border:1px solid var(--line);border-radius:var(--radius);padding:24px;backdrop-filter:blur(16px);opacity:0;transform:translateY(40px);pointer-events:none}
+.dive-panel .tag{font-family:"Archivo Narrow",sans-serif;letter-spacing:.34em;font-size:11px;font-weight:700;color:var(--cyan);text-transform:uppercase}
+.dive-panel h2{margin:8px 0 8px;font-size:clamp(26px,6vw,38px);line-height:1.05;font-weight:900;text-transform:uppercase}
+.dive-panel p{margin:0;color:var(--muted);line-height:1.6;font-size:15px}
+.dive-progress{position:absolute;z-index:5;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:16px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
+.marquee span{font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:clamp(18px,4.6vw,30px);padding:0 18px;white-space:nowrap;color:#cfe0ff}
+.marquee span i{font-style:normal;color:var(--cyan)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,11vw,120px) clamp(16px,5vw,64px);max-width:1280px;margin:0 auto}
+.sec-head{margin-bottom:clamp(28px,6vw,52px)}
+.sec-head .tag{font-family:"Archivo Narrow",sans-serif;letter-spacing:.4em;font-size:12px;font-weight:700;color:var(--cyan);text-transform:uppercase}
+.sec-head h2{margin:10px 0 10px;font-size:clamp(34px,8.4vw,72px);line-height:.98;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.sec-head h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.6px var(--cyan)}
+.sec-head p{margin:0;color:var(--muted);max-width:600px;line-height:1.65;font-size:16px}
+.reveal{transform:translateY(26px);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{transform:none}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px}
+.svc{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px 22px;min-height:196px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s ease,transform .2s ease,background .2s ease;width:100%}
+.svc:hover{transform:translateY(-3px);border-color:rgba(34,230,238,.55)}
+.svc .num{font-family:"Archivo Narrow",sans-serif;font-weight:700;letter-spacing:.3em;color:var(--muted);font-size:12px}
+.svc h3{margin:0;font-size:24px;font-weight:900;text-transform:uppercase;line-height:1.08}
+.svc p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px;flex:1}
+.svc .pick{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--cyan);text-transform:uppercase}
+.svc[aria-pressed="true"]{border-color:var(--cyan);background:linear-gradient(160deg,rgba(34,230,238,.14),rgba(168,85,247,.12));box-shadow:0 14px 40px rgba(34,230,238,.16)}
+.svc[aria-pressed="true"] .pick::before{content:"✓ "}
+.svc .badge{position:absolute;top:20px;right:20px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#02141a;background:var(--cyan);border-radius:999px;padding:5px 10px}
+
+/* showcase */
+.showcase{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+@media(max-width:820px){.showcase{grid-template-columns:1fr}}
+.shot{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px}
+.shot img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;will-change:transform}
+.shot figcaption{position:absolute;inset:auto 0 0 0;padding:56px 24px 22px;background:linear-gradient(180deg,transparent,rgba(3,5,10,.92))}
+.shot h3{margin:0 0 6px;font-size:clamp(22px,5vw,32px);font-weight:900;text-transform:uppercase}
+.shot p{margin:0;color:#c3cfe8;line-height:1.55;font-size:14.5px;max-width:460px}
+.shot .tag{font-family:"Archivo Narrow",sans-serif;letter-spacing:.34em;font-size:11px;font-weight:700;color:var(--cyan);text-transform:uppercase}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;counter-reset:step}
+.step{border-top:2px solid var(--line);padding:22px 4px 6px;position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-size:52px;font-weight:900;color:transparent;-webkit-text-stroke:1.5px rgba(34,230,238,.75);line-height:1;display:block;margin-bottom:14px}
+.step h3{margin:0 0 8px;font-size:19px;font-weight:900;text-transform:uppercase}
+.step p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}
+
+/* enquiry */
+.enquiry{background:linear-gradient(165deg,rgba(34,230,238,.1),rgba(168,85,247,.12) 60%,rgba(10,14,26,.4));border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,48px)}
+.enquiry-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,4vw,44px)}
+@media(max-width:880px){.enquiry-grid{grid-template-columns:1fr}}
+.field{margin-bottom:18px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.field input,.field select,.field textarea{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:rgba(5,8,16,.72);padding:14px 16px;font-size:16px;outline:none;transition:border-color .2s ease}
+.field textarea{min-height:96px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(5,8,16,.6);font-weight:700;font-size:14px;transition:all .18s ease}
+.chip[aria-pressed="true"]{background:var(--cyan);color:#02141a;border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.brief{background:rgba(4,6,12,.82);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+.brief h3{margin:0 0 4px;font-size:15px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan)}
+.brief pre{margin:12px 0 20px;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.7;color:#e6edff;flex:1}
+.brief .btn{width:100%}
+.copy-note{margin:12px 0 0;text-align:center;color:var(--muted);font-size:13px;min-height:18px}
+
+/* faq + footer */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 4px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--cyan);font-weight:900;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 4px 22px;color:var(--muted);line-height:1.65;max-width:720px}
+footer{border-top:1px solid var(--line);padding:44px clamp(16px,5vw,64px) calc(44px + var(--bottom-pad));text-align:center}
+footer .big{font-size:clamp(30px,8vw,64px);font-weight:900;text-transform:uppercase;line-height:1;margin:0 0 12px}
+footer .big span{color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
+footer p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track,.scroll-hint::after{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="COMMANDER AI home">
+    <span class="mark">AI</span>
+    <span>COMMANDER<small>AI AGENCY · CITY</small></span>
+  </a>
+  <nav class="topnav" aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#work">Studio</a>
+    <a href="#process">Process</a>
+    <a class="cta" href="#enquiry">Start a project</a>
+  </nav>
+</header>
+
+<!-- Scroll-driven camera dive -->
+<div class="dive" id="top">
+  <div class="dive-sticky">
+    <div class="dive-progress" id="diveProgress"></div>
+    <div class="hero-type" id="heroType">
+      <div class="kicker">Commander City · AI Agency</div>
+      <h1><span class="l1">Commander</span><span class="l2">AI</span></h1>
+      <div class="sub">Video · Chatbots · Automation</div>
+    </div>
+    <div class="robot-wrap">
+      <img class="robot" id="robot" src="__IMG0__" alt="Futuristic AI robot standing in a neon-lit command chamber" fetchpriority="high">
+    </div>
+    <div class="hero-copy" id="heroCopy">
+      <p>Scroll — and step inside the machine. Cinematic AI video ads, smart chatbots and automation that sell while you sleep.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#enquiry">Get my AI project →</a>
+        <a class="btn" href="#services">See services</a>
+      </div>
+    </div>
+    <div class="scroll-hint" id="scrollHint">Scroll to enter</div>
+    <div class="dive-panel" id="divePanel">
+      <div class="tag">Inside the studio</div>
+      <h2>One prompt.<br>Full campaign.</h2>
+      <p>From a single idea we build the film, the voice, the captions and the chatbot that answers every customer — in days, not months.</p>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>AI Video Ads <i>✦</i></span><span>Reels &amp; Shorts <i>✦</i></span><span>Chatbots <i>✦</i></span><span>Automation <i>✦</i></span><span>Websites <i>✦</i></span><span>Logo &amp; Branding <i>✦</i></span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="sec-head reveal">
+    <div class="tag">What we build</div>
+    <h2>Pick your <em>weapon</em></h2>
+    <p>Tap a service to load it into your enquiry below. Every project is made for Commander City businesses — shops, clinics, cafés, showrooms and brands that want to look premium.</p>
+  </div>
+  <div class="svc-grid" id="svcGrid">
+    <button type="button" class="svc reveal" data-service="AI Video Ad" aria-pressed="true">
+      <span class="badge">Most wanted</span>
+      <span class="num">01</span><h3>AI Video Ads</h3>
+      <p>Cinematic product films and adverts generated with AI — dramatic camera moves, voiceover and captions, ready for Instagram, TikTok and YouTube.</p>
+      <span class="pick">Selected for enquiry</span>
+    </button>
+    <button type="button" class="svc reveal" data-service="Reels &amp; Shorts Pack" aria-pressed="false">
+      <span class="num">02</span><h3>Reels &amp; Shorts</h3>
+      <p>A monthly pack of scroll-stopping short videos for your shop or brand — hooks, trends and offers, edited and captioned for you.</p>
+      <span class="pick">Tap to select</span>
+    </button>
+    <button type="button" class="svc reveal" data-service="AI Chatbot" aria-pressed="false">
+      <span class="num">03</span><h3>AI Chatbots</h3>
+      <p>A smart assistant on your website or WhatsApp that answers prices, timings and bookings instantly — 24 hours, even on holidays.</p>
+      <span class="pick">Tap to select</span>
+    </button>
+    <button type="button" class="svc reveal" data-service="Business Automation" aria-pressed="false">
+      <span class="num">04</span><h3>Automation</h3>
+      <p>Bookings, reminders, lead follow-ups and order messages on autopilot, so no customer enquiry ever goes unanswered.</p>
+      <span class="pick">Tap to select</span>
+    </button>
+    <button type="button" class="svc reveal" data-service="Premium Website" aria-pressed="false">
+      <span class="num">05</span><h3>Premium Websites</h3>
+      <p>Scroll-driven 3D-style websites like this one — huge typography, cinematic scenes and mobile-first speed that impresses on any phone.</p>
+      <span class="pick">Tap to select</span>
+    </button>
+    <button type="button" class="svc reveal" data-service="Logo &amp; Branding" aria-pressed="false">
+      <span class="num">06</span><h3>Logo &amp; Branding</h3>
+      <p>Logo, colours and social media kit that make a new business look established from day one — menu, packaging and post templates included.</p>
+      <span class="pick">Tap to select</span>
+    </button>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
+  <div class="sec-head reveal">
+    <div class="tag">The studio</div>
+    <h2>Ordinary in.<br><em>Premium</em> out.</h2>
+    <p>Send us a phone photo of your product or shop. We return a film-grade campaign — lighting, motion, voice and design handled end to end.</p>
+  </div>
+  <div class="showcase">
+    <figure class="shot reveal" style="margin:0">
+      <img src="__IMG1__" alt="Professional video production studio with cinema camera and dramatic lighting" loading="lazy" data-parallax>
+      <figcaption>
+        <div class="tag">AI Film Studio</div>
+        <h3>Product → Blockbuster</h3>
+        <p>Your chai, perfume, shoes or showroom — shot like a movie trailer, without a movie budget.</p>
+      </figcaption>
+    </figure>
+    <figure class="shot reveal" style="margin:0">
+      <img src="__IMG2__" alt="Glowing neural network of connected nodes on a dark background" loading="lazy" data-parallax>
+      <figcaption>
+        <div class="tag">AI Brain</div>
+        <h3>Always answering</h3>
+        <p>Chatbots and automation trained on your prices, menu and timings — replying in seconds, day and night.</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="process" style="padding-top:0">
+  <div class="sec-head reveal">
+    <div class="tag">How it works</div>
+    <h2>Idea to launch<br>in <em>four moves</em></h2>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><h3>Tell us the idea</h3><p>Fill the enquiry below — your business, your goal, your budget. Two minutes, no technical words needed.</p></div>
+    <div class="step reveal"><h3>We design the scene</h3><p>Script, visuals and voice are planned and shared with you before production starts. You approve the direction.</p></div>
+    <div class="step reveal"><h3>AI builds it</h3><p>Video, chatbot or website is produced, polished and revised until it looks premium on a phone screen.</p></div>
+    <div class="step reveal"><h3>You launch</h3><p>Files, captions and posting guidance delivered ready to publish — plus support after go-live.</p></div>
+  </div>
+</section>
+
+<section id="enquiry" style="padding-top:0">
+  <div class="enquiry reveal">
+    <div class="sec-head" style="margin-bottom:30px">
+      <div class="tag">Start a project</div>
+      <h2>Build your <em>enquiry</em></h2>
+      <p>Answer four quick things — your ready-to-send brief writes itself on the right. Copy it and send it to us on WhatsApp or email.</p>
+    </div>
+    <div class="enquiry-grid">
+      <form id="enquiryForm" autocomplete="on">
+        <div class="two">
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" name="name" type="text" placeholder="e.g. Ahmed Raza" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="fBiz">Business name</label>
+            <input id="fBiz" name="business" type="text" placeholder="e.g. Commander Café" autocomplete="organization">
+          </div>
+        </div>
+        <div class="field">
+          <label>Service</label>
+          <div class="chips" id="serviceChips" role="group" aria-label="Choose a service"></div>
+        </div>
+        <div class="field">
+          <label>Main goal</label>
+          <div class="chips" id="goalChips" role="group" aria-label="Choose your main goal">
+            <button type="button" class="chip" data-goal="More customers &amp; sales" aria-pressed="true">More sales</button>
+            <button type="button" class="chip" data-goal="Premium brand image" aria-pressed="false">Premium image</button>
+            <button type="button" class="chip" data-goal="Save time with automation" aria-pressed="false">Save time</button>
+            <button type="button" class="chip" data-goal="Launch a new business" aria-pressed="false">New launch</button>
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="fBudget">Budget range</label>
+            <select id="fBudget" name="budget">
+              <option>Under Rs 25,000</option>
+              <option selected>Rs 25,000 – 75,000</option>
+              <option>Rs 75,000 – 150,000</option>
+              <option>Rs 150,000+</option>
+              <option>Not sure yet — guide me</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fWhen">When do you need it?</label>
+            <select id="fWhen" name="timeline">
+              <option>As soon as possible</option>
+              <option selected>Within 2 weeks</option>
+              <option>Within a month</option>
+              <option>Just exploring</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label for="fNotes">Anything else? (optional)</label>
+          <textarea id="fNotes" name="notes" placeholder="e.g. New café opening in Commander City, need a launch video and menu design…"></textarea>
+        </div>
+      </form>
+      <div class="brief" aria-live="polite">
+        <h3>Your brief</h3>
+        <pre id="briefText"></pre>
+        <button type="button" class="btn primary" id="copyBtn">Copy my enquiry</button>
+        <p class="copy-note" id="copyNote"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" style="padding-top:0">
+  <div class="sec-head reveal">
+    <div class="tag">Questions</div>
+    <h2>Before you <em>ask</em></h2>
+  </div>
+  <details class="reveal">
+    <summary>I only have phone photos. Is that enough?</summary>
+    <p>Yes. Send clear phone photos of your product, shop or menu — we rebuild the scene with AI lighting, camera movement and design so the final result looks studio-made.</p>
+  </details>
+  <details class="reveal">
+    <summary>How fast is delivery?</summary>
+    <p>A single AI video ad or reel pack is typically ready in a few days. Chatbots, automation and premium websites take one to three weeks depending on size. Your exact timeline is confirmed before we start.</p>
+  </details>
+  <details class="reveal">
+    <summary>Can the chatbot speak Urdu and English?</summary>
+    <p>Yes — it can reply in English, Urdu and Roman Urdu, matching how your customers actually write, and it learns your prices, timings and policies.</p>
+  </details>
+  <details class="reveal">
+    <summary>Do you work outside Commander City?</summary>
+    <p>Commander City is home base, but everything is delivered online — video files, website links and chatbot setup — so we work with businesses anywhere in Pakistan and abroad.</p>
+  </details>
+</section>
+
+<footer>
+  <p class="big">Commander <span>AI</span></p>
+  <p>AI video · Chatbots · Automation · Premium websites<br>Commander City — built to look expensive, priced for real businesses.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* duplicate marquee for a seamless loop */
+  var track = document.getElementById("marqueeTrack");
+  track.innerHTML += track.innerHTML;
+
+  /* ---------- scroll-driven camera dive ---------- */
+  var dive = document.querySelector(".dive");
+  var robot = document.getElementById("robot");
+  var heroType = document.getElementById("heroType");
+  var heroCopy = document.getElementById("heroCopy");
+  var scrollHint = document.getElementById("scrollHint");
+  var panel = document.getElementById("divePanel");
+  var progress = document.getElementById("diveProgress");
+  var parallaxImgs = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  var tiltX = 0, tiltY = 0, ticking = false;
+
+  function clamp(v,a,b){ return Math.min(b, Math.max(a, v)); }
+  function ease(t){ return t*t*(3-2*t); }
+
+  function render(){
+    ticking = false;
+    var rect = dive.getBoundingClientRect();
+    var total = dive.offsetHeight - window.innerHeight;
+    var p = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
+    progress.style.width = (p*100).toFixed(1) + "%";
+
+    /* camera dives into the robot: scale up, rise, then fade through */
+    var diveIn = ease(clamp(p / 0.72, 0, 1));
+    var scale = 1 + diveIn * 1.55;
+    var rise = diveIn * -16;                 /* vh */
+    var fade = 1 - ease(clamp((p - 0.78) / 0.22, 0, 1)) * 0.55;
+    robot.style.transform = "translateY(" + rise + "vh) scale(" + scale.toFixed(3) +
+      ") rotateY(" + tiltX.toFixed(2) + "deg) rotateX(" + tiltY.toFixed(2) + "deg)";
+    robot.style.opacity = fade.toFixed(3);
+
+    /* giant type splits apart as the camera passes it */
+    var split = ease(clamp(p / 0.5, 0, 1));
+    heroType.style.transform = "scale(" + (1 + split*0.6).toFixed(3) + ") translateY(" + (split*-9) + "vh)";
+    heroType.style.opacity = (1 - split*0.92).toFixed(3);
+
+    var copyOut = ease(clamp(p / 0.28, 0, 1));
+    heroCopy.style.opacity = (1 - copyOut).toFixed(3);
+    heroCopy.style.transform = "translateX(-50%) translateY(" + (copyOut*36) + "px)";
+    heroCopy.style.pointerEvents = copyOut > 0.4 ? "none" : "auto";
+    scrollHint.style.opacity = (1 - copyOut).toFixed(3);
+
+    var panelIn = ease(clamp((p - 0.55) / 0.3, 0, 1));
+    panel.style.opacity = panelIn.toFixed(3);
+    panel.style.transform = "translateY(" + ((1-panelIn)*44) + "px)";
+
+    /* gentle parallax on showcase shots */
+    for (var i = 0; i < parallaxImgs.length; i++){
+      var img = parallaxImgs[i], r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) continue;
+      var t = (r.top + r.height/2 - window.innerHeight/2) / window.innerHeight;
+      img.style.transform = "translateY(" + (t * -34).toFixed(1) + "px)";
+    }
+  }
+  function requestRender(){ if (!ticking){ ticking = true; requestAnimationFrame(render); } }
+
+  if (!reduced){
+    window.addEventListener("scroll", requestRender, {passive:true});
+    window.addEventListener("resize", requestRender);
+    /* cursor / touch tilt on the robot while at the top */
+    document.querySelector(".dive-sticky").addEventListener("pointermove", function(e){
+      tiltX = (e.clientX / window.innerWidth - 0.5) * 7;
+      tiltY = (0.5 - e.clientY / window.innerHeight) * 5;
+      requestRender();
+    }, {passive:true});
+  } else {
+    panel.style.opacity = "1"; panel.style.transform = "none";
+  }
+  render();
+
+  /* ---------- reveal on scroll ---------- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, {threshold: 0.12}) : null;
+  document.querySelectorAll(".reveal").forEach(function(el){
+    if (io) io.observe(el); else el.classList.add("in");
+  });
+
+  /* ---------- enquiry builder ---------- */
+  var services = ["AI Video Ad","Reels & Shorts Pack","AI Chatbot","Business Automation","Premium Website","Logo & Branding"];
+  var state = { service: services[0], goal: "More customers & sales" };
+  var chipsWrap = document.getElementById("serviceChips");
+  var svcCards = Array.prototype.slice.call(document.querySelectorAll(".svc"));
+
+  services.forEach(function(name){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = name;
+    b.setAttribute("aria-pressed", name === state.service ? "true" : "false");
+    b.addEventListener("click", function(){ setService(name); });
+    chipsWrap.appendChild(b);
+  });
+
+  function setService(name){
+    state.service = name;
+    Array.prototype.forEach.call(chipsWrap.children, function(c){
+      c.setAttribute("aria-pressed", c.textContent === name ? "true" : "false");
+    });
+    svcCards.forEach(function(card){
+      var on = card.getAttribute("data-service").replace(/&amp;/g,"&") === name;
+      card.setAttribute("aria-pressed", on ? "true" : "false");
+      card.querySelector(".pick").textContent = on ? "Selected for enquiry" : "Tap to select";
+    });
+    updateBrief();
+  }
+  svcCards.forEach(function(card){
+    card.addEventListener("click", function(){
+      setService(card.getAttribute("data-service").replace(/&amp;/g,"&"));
+      document.getElementById("enquiry").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    });
+  });
+
+  var goalChips = Array.prototype.slice.call(document.querySelectorAll("#goalChips .chip"));
+  goalChips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      state.goal = chip.getAttribute("data-goal").replace(/&amp;/g,"&");
+      goalChips.forEach(function(c){ c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+      updateBrief();
+    });
+  });
+
+  var fName = document.getElementById("fName"), fBiz = document.getElementById("fBiz"),
+      fBudget = document.getElementById("fBudget"), fWhen = document.getElementById("fWhen"),
+      fNotes = document.getElementById("fNotes"), briefText = document.getElementById("briefText");
+
+  function updateBrief(){
+    var lines = [
+      "Assalam-o-Alaikum COMMANDER AI,",
+      "I want a " + state.service + " for my business.",
+      "",
+      "Name: " + (fName.value.trim() || "—"),
+      "Business: " + (fBiz.value.trim() || "—"),
+      "Goal: " + state.goal,
+      "Budget: " + fBudget.value,
+      "Timeline: " + fWhen.value
+    ];
+    if (fNotes.value.trim()) lines.push("Details: " + fNotes.value.trim());
+    lines.push("", "Please share price and next steps. Shukriya!");
+    briefText.textContent = lines.join("\n");
+  }
+  [fName, fBiz, fBudget, fWhen, fNotes].forEach(function(el){
+    el.addEventListener("input", updateBrief);
+    el.addEventListener("change", updateBrief);
+  });
+  updateBrief();
+
+  var copyBtn = document.getElementById("copyBtn"), copyNote = document.getElementById("copyNote");
+  copyBtn.addEventListener("click", function(){
+    var text = briefText.textContent;
+    function done(){ copyNote.textContent = "Copied ✓ — now paste it in WhatsApp or email to send."; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ copyNote.textContent = "Select the brief text above and copy it manually."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  });
+})();
+</script>
+<script src="imgs0.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
